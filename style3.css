@@ -374,6 +374,31 @@ li h3 {
   display: contents;
 }
 
+/* Compétences : une ligne d'espace entre chaque point */
+#about_softskills_p li {
+  margin-bottom: 16px;
+}
+#about_softskills_p li:last-child {
+  margin-bottom: 0;
+}
+
+/* Loisirs : titre et texte sur la même ligne, une ligne d'espace entre chaque loisir */
+#about_hobbies_p .row {
+  display: block;
+  margin: 0 0 16px 0;
+}
+#about_hobbies_p .row:last-child {
+  margin-bottom: 0;
+}
+#about_hobbies_p .row > * {
+  width: auto;
+  padding: 0;
+  margin: 0;
+}
+#about_hobbies_p h3 {
+  display: inline;
+}
+
 #aboutScreen .pic_container {
   margin: 25px 50px;
 }
@@ -382,11 +407,13 @@ li h3 {
   position: relative;
 }
 
+/* Photo de profil : pp.jpg en priorité, img.jpg en secours si pp.jpg n'existe pas */
 #profil_pic {
-  background: url("img.jpg");
+  background-image: url("pp.jpg"), url("img.jpg");
   background-size: cover;
+  background-repeat: no-repeat;
   background-color: var(--lightgrey-bg);
-  background-position: -40px;
+  background-position: center top;
   border: solid 2px var(--darkgrey-bg);
 }
 
@@ -573,14 +600,17 @@ li h3 {
   border-color: black !important;
 }
 
+/* ---------- Cartes du portfolio (tout reste dans le cadre) ---------- */
 .portfolioCard {
   background: rgba(240, 240, 240, 0.8);
   border-radius: 20px;
   margin: 10px auto;
   width: 250px;
-  height: 350px;
+  height: 400px;
   padding-bottom: 1px;
   position: relative;
+  display: flex;
+  flex-direction: column;
 }
 .portfolioCard:hover .portfolioCard-content {
   transform: rotateY(180deg);
@@ -588,10 +618,16 @@ li h3 {
 
 .portfolioCard-header {
   text-align: center;
-  padding: 10px 0;
+  padding: 6px 8px;
+  min-height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
 }
 .portfolioCard-header h2 {
-  font-size: 22px;
+  font-size: 20px;
+  line-height: 1.15;
   margin: 0;
 }
 
@@ -601,6 +637,15 @@ li h3 {
   width: 70%;
   display: block;
 }
+.portfolioCard > .portfolioCard-spacer {
+  margin: 0 auto;
+  flex: 0 0 auto;
+}
+
+.portfolioCard-footer {
+  flex: 0 0 auto;
+  padding: 4px 6px 8px 6px;
+}
 
 .portfolioCard-footer-list {
   text-align: center;
@@ -609,7 +654,7 @@ li h3 {
   display: inline-block;
   border-radius: 20px;
   padding: 2px 3px;
-  margin: 2px 0;
+  margin: 2px 1px;
   font-size: 13px;
 }
 
@@ -639,7 +684,9 @@ li h3 {
 
 .portfolioCard-content {
   width: 100%;
-  height: 268px;
+  flex: 1 1 auto;
+  min-height: 0;
+  position: relative;
   transform-style: preserve-3d;
   transition: all 0.5s ease;
 }
@@ -647,6 +694,10 @@ li h3 {
 #infomaniakPic {
   width: 170px;
   height: auto;
+  max-height: 90%;
+  max-width: 92%;
+  -o-object-fit: contain;
+     object-fit: contain;
 }
 
 .flip-image {
@@ -657,10 +708,14 @@ li h3 {
           backface-visibility: hidden;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
 }
 .flip-image > img {
   width: auto;
   height: 90%;
+  max-width: 92%;
+  -o-object-fit: contain;
+     object-fit: contain;
   margin: auto;
 }
 
@@ -673,11 +728,15 @@ li h3 {
   transform: rotateY(180deg);
   display: flex;
   flex-direction: column;
+  overflow: hidden;
 }
 .flip-content > div {
   font-size: 13px;
   margin: auto 3px;
   text-align: center;
+  max-height: 100%;
+  overflow-y: auto;
+  scrollbar-width: thin;
 }
 
 .ref_side {
@@ -929,4 +988,3 @@ li h3 {
     font-size: initial;
   }
 }/*# sourceMappingURL=style.css.map */
-
