@@ -310,8 +310,8 @@ ul {
   font-size: 5vw;
   margin-bottom: 15px;
   font-family: "Pacifico", "MeriendaOne-Regular", cursive;
-  color: #fff;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+  color: #000;
+  text-shadow: 0 2px 10px rgba(255, 255, 255, 0.5);
 }
 #home_name:before,
 #home_name:after {
